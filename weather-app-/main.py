@@ -3,11 +3,12 @@ import requests
 
 def weatherapp ( city_name , api_key):
     base_url = "https://api.openweathermap.org/data/2.5/weather"
-    query_parameters = {
-        "q": city_name,
-        "appid": api_key,
-        "units": "metric" 
-    }
+    query_parameters ={
+      "q": city_name,
+      "appid": api_key,
+      
+} 
+        
     emoji_mapping = {
     "01d": "☀️",  # Clear sky (day)
     "01n": "🌙",  # Clear sky (night)
