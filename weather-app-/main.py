@@ -9,21 +9,21 @@ def weatherapp ( city_name , api_key):
       
 } 
         
-    
-
     try:
+        
         response = requests.get(base_url, params=query_parameters)
         weatherdata= response.json()
 
         if response.status_code == 200:
-            latitude= weatherdata["main"]["lat"]
-            longitude= weatherdata["main"]["lon"]
+            latitude= weatherdata["lat"]
+            longitude = weatherdata["lon"]
 
-            print(f" Latitude = {latitude})
-            print(f"The longitude is=  {longitude}")
+            print(f"Latitude = {latitude}")
+            print(f"Longitude = {longitude}")
             
-            else:
-             print(f"Error... Could  not find the {city_name},please check your spelling")
+        else:
+            print(f"Error... Could  not find the {city_name},please check your spelling")
+   
     except requests.exceptions.RequestException:
         print("❌ Error: Could not connect to the weather service network.")
 
