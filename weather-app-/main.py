@@ -20,6 +20,8 @@ def locator ( city_name , api_key):
 
             print(f"Latitude = {latitude}")
             print(f"Longitude = {longitude}")
+            return latitude , longitude
+
             
         else:
             print(f"Error... Could  not find the {city_name},please check your spelling")
@@ -28,7 +30,31 @@ def locator ( city_name , api_key):
         print("❌ Error: Could not connect to the weather service network.")
 
 def weatherapp(latitude, longitude,api_key1):
-    
+    base_url1= "https://api.openweathermap.org/data/2.5/weather"
+    query_parameters1={
+ "lat": latitude,
+ "lon": longitude,
+  "appid":api_key1,
+ "units":"metric", 
+      
+} 
+    try:
+        response1 = requests.get(base_url1, params=query_parameters1)
+        weatherupdate= response1.json()
+
+        if  response1.status_code== 200:
+             tempertaure = weatherupdate["main"]["temp"]
+             feelslike = weatherupdate["main"]["feels_like"]
+             humidity = weatherupdate["main"]["humidity"]  
+
+             print(f"The temperature is {tempertaure} celcius but feels like{feelslike} celsius")  
+             print(F"The humidity is {humidity}")   
+
+        else:
+             print("Please enters the details carefully")
+    except requests.exceptions.RequestException:  
+         print("Probles in connectimg to the server")      
+             
 
 
 if __name__== "__main__":
@@ -37,7 +63,13 @@ if __name__== "__main__":
     user_city = input("Enter a city name: ")
     
     if My_Api_Key == "Insert your api key":
-        print("🚨 Configuration Error: Please insert your OpenWeatherMap API key in the script!")
+        print(
+            "🚨 Configuration Error: Please insert your OpenWeatherMap API key!"
+        )
     else:
-        locator(user_city, My_Api_Key)    
- 
+        # 1. Get the coordinates from the locator function
+        lat, lon = locator(user_city, My_Api_Key)
+
+        # 2. Pass those coordinates straight into the weatherapp function
+        if lat and lon:
+            weatherapp(lat, lon, My_Api_Key)
